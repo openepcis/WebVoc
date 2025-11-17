@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/OrganicClaimDetails.schema.json",
+  "title": "OrganicClaimDetails",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "format": "uri" },
+    "organicClaimAgency": { "type": "string" },
+    "organicPercentClaim": { "type": "number" }
+  },
+  "additionalProperties": false
+}

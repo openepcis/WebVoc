@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/SizeCodeDetails.schema.json",
+  "title": "SizeCodeDetails",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "format": "uri" },
+    "sizeCodeListCode": { "type": "string" },
+    "sizeCodeValue": { "type": "string" }
+  },
+  "additionalProperties": false
+}

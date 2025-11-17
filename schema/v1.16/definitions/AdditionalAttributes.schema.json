@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/AdditionalAttributes.schema.json",
+  "title": "AdditionalAttributes",
+  "type": "object",
+  "properties": {
+    "@context": { "type": "string" },
+    "attributes": { "type": "object", "additionalProperties": false }
+  },
+  "required": [ "attributes" ],
+  "additionalProperties": false
+}

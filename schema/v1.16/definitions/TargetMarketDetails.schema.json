@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/TargetMarketDetails.schema.json",
+  "title": "TargetMarketDetails",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "format": "uri" },
+    "consumerFirstAvailabilityDateTime": { "type": "string", "format": "date-time" },
+    "targetMarketCountries": { "$ref": "./Country.schema.json" }
+  },
+  "additionalProperties": false
+}

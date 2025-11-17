@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/ReferencedFileDetails.schema.json",
+  "title": "ReferencedFileDetails",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "format": "uri" },
+    "referencedFileURL": { "type": "string", "format": "uri" },
+    "fileLanguageCode": { "type": "string" },
+    "filePixelHeight": { "type": "integer" },
+    "filePixelWidth": { "type": "integer" },
+    "referencedFileType": { "type": "string" }
+  },
+  "required": [ "referencedFileURL" ],
+  "additionalProperties": false
+}

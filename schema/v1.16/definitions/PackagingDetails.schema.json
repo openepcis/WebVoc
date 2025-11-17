@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/PackagingDetails.schema.json",
+  "title": "PackagingDetails",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "format": "uri" },
+    "packagingType": { "type": "string" },
+    "packagingMaterial": { "$ref": "./PackagingMaterialDetails.schema.json" }
+  },
+  "additionalProperties": false
+}

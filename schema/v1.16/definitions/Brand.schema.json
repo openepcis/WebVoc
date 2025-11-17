@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/Brand.schema.json",
+  "title": "Brand",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "brandName": {
+      "oneOf": [
+        { "$ref": "./LangMap.schema.json" },
+        { "type": "array", "items": { "$ref": "./LangString.schema.json" }, "minItems": 1 }
+      ]
+    },
+    "subBrandName": {
+      "oneOf": [
+        { "$ref": "./LangMap.schema.json" },
+        { "type": "array", "items": { "$ref": "./LangString.schema.json" }}
+      ]
+    }
+  },
+  "required": [ "brandName" ],
+  "additionalProperties": false
+}

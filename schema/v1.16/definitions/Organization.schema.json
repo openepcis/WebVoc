@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/Organization.schema.json",
+  "title": "Organization",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "globalLocationNumber": {
+      "type": "string"
+    },
+    "organizationName": {
+      "oneOf": [
+        { "$ref": "./LangMap.schema.json" },
+        { "type": "array", "items": { "$ref": "./LangString.schema.json" } }
+      ]
+    },
+    "address": { "$ref": "./PostalAddress.schema.json" },
+    "contactPoint": { "$ref": "./ContactPoint.schema.json" }
+  },
+  "additionalProperties": false
+}

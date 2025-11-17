@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/PostalAddress.schema.json",
+  "title": "PostalAddress",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "addressCountry": { "$ref": "./Country.schema.json" },
+    "addressLocality": {
+      "type": "array",
+      "items": { "$ref": "./LangString.schema.json" }
+    },
+    "addressRegion": {
+      "type": "array",
+      "items": { "$ref": "./LangString.schema.json" }
+    },
+    "postalCode": { "type": "string" },
+    "streetAddress": {
+      "type": "array",
+      "items": { "$ref": "./LangString.schema.json" }
+    }
+  },
+  "additionalProperties": false
+}

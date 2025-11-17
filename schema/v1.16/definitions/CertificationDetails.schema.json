@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/CertificationDetails.schema.json",
+  "title": "CertificationDetails",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "format": "uri" },
+    "certificationAgency": {
+      "oneOf": [
+        { "$ref": "./LangMap.schema.json" },
+        { "type": "array", "items": { "$ref": "./LangString.schema.json" } }
+      ]
+    },
+    "certificationStartDate": { "type": "string", "format": "date" },
+    "certificationEndDate": { "type": "string", "format": "date" },
+    "certificationIdentification": { "type": "string" },
+    "certificationStatus": { "type": "string" },
+    "certificationSubject": { "type": "string" },
+    "certificationURI": { "type": "string", "format": "uri" }
+  },
+  "additionalProperties": false
+}

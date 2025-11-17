@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/QuantitativeValue.schema.json",
+  "title": "QuantitativeValue",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "format": "uri" },
+    "unitCode": { "type": "string" },
+    "value": { "type": "number" }
+  },
+  "required": [ "unitCode", "value" ],
+  "additionalProperties": false
+}

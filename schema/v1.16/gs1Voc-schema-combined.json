@@ -1,0 +1,711 @@
+  {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://gs1.org/voc/gs1Voc-schema-combined.json",
+    "$vocabulary": {
+      "https://json-schema.org/draft/2020-12/vocab/core": true,
+      "https://json-schema.org/draft/2020-12/vocab/applicator": true
+    },
+    "$ref": "#/$defs/Product",
+    "title": "GS1 Global Vocabulary Root Schema (expanded)",
+    "$comment": "Based on GS1 Web Vocabulary - https://ref.gs1.org/voc/data/gs1Voc.jsonld",
+    "$defs": {
+      "NonbinaryLogicCode": {
+        "title": "NonbinaryLogicCode",
+        "description": "Flexible encoding for non-binary logic or certainty flags.",
+        "oneOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "TRUE",
+              "FALSE",
+              "UNSPECIFIED",
+              "NOT_APPLICABLE"
+            ]
+          }
+        ]
+      },
+      "TextileMaterialDetails": {
+        "title": "TextileMaterialDetails",
+        "description": "Describes a textile material used in a product, including its description and percentage composition.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "textileMaterialDescription": {
+            "description": "Human-readable name or description of the textile material, expressed as language-tagged text values.",
+            "oneOf": [
+              {
+                "$ref": "#/$defs/LangMap"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/LangString"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            ]
+          },
+          "textileMaterialPercentage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "textileMaterialDescription",
+          "textileMaterialPercentage"
+        ],
+        "additionalProperties": false
+      },
+      "SizeCodeDetails": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "sizeCodeListCode": {
+            "type": "string"
+          },
+          "sizeCodeValue": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ColourCodeDetails": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "colourCodeList": {
+            "type": "string"
+          },
+          "colourCodeValue": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RegulatoryInfo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "regulationTypeCode": {
+            "type": "string"
+          },
+          "containedRegulatedCommodities": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReferencedFileTypeCode": {
+        "type": "string"
+      },
+      "ReferencedFileDetails": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "referencedFileURL": {
+            "type": "string",
+            "format": "uri"
+          },
+          "fileLanguageCode": {
+            "type": "string"
+          },
+          "filePixelHeight": {
+            "type": "integer"
+          },
+          "filePixelWidth": {
+            "type": "integer"
+          },
+          "referencedFileType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "referencedFileURL"
+        ],
+        "additionalProperties": false
+      },
+      "QuantitativeValue": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "unitCode": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "unitCode",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "Product": {
+        "type": "object",
+        "title": "Product",
+        "properties": {
+          "@context": {
+            "type": "string",
+            "const": "https://ref.gs1.org/voc/data/gs1Voc.jsonld"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "Footwear",
+              "Clothing",
+              "WearableProduct",
+              "Beverage",
+              "MilkButterCheese",
+              "FruitsVegetables",
+              "MeatPoultry",
+              "Seafood",
+              "FoodBeverageTobaccoProduct",
+              "Default"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "gtin": {
+            "type": "string",
+            "pattern": "^[0-9]{8,14}$",
+            "description": "Global Trade Item Number identifying the product."
+          },
+          "productName": {
+            "description": "Name of the product, supporting multilingual content.",
+            "oneOf": [
+              {
+                "$ref": "#/$defs/LangMap"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/LangString"
+                }
+              }
+            ]
+          },
+          "productDescription": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/LangMap"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/LangString"
+                }
+              }
+            ]
+          },
+          "brand": {
+            "$ref": "#/$defs/Brand"
+          },
+          "gpcCategoryCode": {
+            "type": "string"
+          },
+          "netContent": {
+            "$ref": "#/$defs/QuantitativeValue"
+          },
+          "countryOfOrigin": {
+            "$ref": "#/$defs/Country"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ReferencedFileDetails"
+            }
+          },
+          "textileMaterial": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/TextileMaterialDetails"
+            }
+          },
+          "certification": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/CertificationDetails"
+            }
+          },
+          "sizeCodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/SizeCodeDetails"
+            }
+          },
+          "colourCode": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ColourCodeDetails"
+            }
+          },
+          "targetMarket": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/TargetMarketDetails"
+            }
+          },
+          "styleDescription": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/LangMap"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/LangString"
+                }
+              }
+            ]
+          },
+          "manufacturersWarranty": {
+            "type": "object",
+            "properties": {
+              "durationOfWarranty": {
+                "$ref": "#/$defs/QuantitativeValue"
+              },
+              "warrantyScopeDescription": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/LangMap"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/LangString"
+                    }
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "additionalAttributes": {
+            "$ref": "#/$defs/AdditionalAttributes"
+          },
+          "packaging": {
+            "$ref": "#/$defs/PackagingDetails"
+          },
+          "regulatoryInfo": {
+            "$ref": "#/$defs/RegulatoryInfo"
+          },
+          "certificationDetails": {
+            "$ref": "#/$defs/CertificationDetails"
+          },
+          "allergenDetails": {
+            "$ref": "#/$defs/AllergenDetails"
+          },
+          "price": {
+            "$ref": "#/$defs/PriceSpecification"
+          },
+          "isProductRecalled": {
+            "type": "boolean",
+            "description": "Indicates whether the product is under recall."
+          },
+          "productionDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Date the product was produced (ISO 8601 date)."
+          },
+          "productionDateTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time the product was produced (ISO 8601)."
+          }
+        },
+        "required": [
+          "type",
+          "gtin",
+          "productName",
+          "brand"
+        ],
+        "additionalProperties": false
+      },
+      "PriceSpecification": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "price": {
+            "type": "number"
+          },
+          "priceCurrency": {
+            "type": "string"
+          },
+          "minPrice": {
+            "type": "number"
+          },
+          "maxPrice": {
+            "type": "number"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "validThrough": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostalAddress": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "addressCountry": {
+            "$ref": "#/$defs/Country"
+          },
+          "addressLocality": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/LangString"
+            }
+          },
+          "addressRegion": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/LangString"
+            }
+          },
+          "postalCode": {
+            "type": "string"
+          },
+          "streetAddress": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/LangString"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "PackagingMaterialDetails": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "packagingMaterialCompositionQuantity": {
+            "$ref": "#/$defs/QuantitativeValue"
+          },
+          "packagingMaterialThickness": {
+            "$ref": "#/$defs/QuantitativeValue"
+          },
+          "packagingMaterialType": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PackagingDetails": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "packagingType": {
+            "type": "string"
+          },
+          "packagingMaterial": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/PackagingMaterialDetails"
+            }
+          },
+          "packagingRecyclingProcessType": {
+            "type": "string"
+          },
+          "consumerRecyclingInstructions": {
+            "$ref": "#/$defs/LangMap"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Organization": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "globalLocationNumber": {
+            "type": "string"
+          },
+          "organizationName": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/LangMap"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/LangString"
+                }
+              }
+            ]
+          },
+          "address": {
+            "$ref": "#/$defs/PostalAddress"
+          },
+          "contactPoint": {
+            "$ref": "#/$defs/ContactPoint"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CertificationDetails": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "certificationAgency": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/LangMap"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/LangString"
+                }
+              }
+            ]
+          },
+          "certificationStartDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "certificationEndDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "certificationIdentification": {
+            "type": "string"
+          },
+          "certificationStatus": {
+            "type": "string"
+          },
+          "certificationSubject": {
+            "type": "string"
+          },
+          "certificationURI": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Brand": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "brandName": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/LangMap"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/LangString"
+                }
+              }
+            ]
+          },
+          "subBrandName": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/LangMap"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/LangString"
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "brandName"
+        ],
+        "additionalProperties": false
+      },
+      "AllergenDetails": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "allergenLevelOfContainmentCode": {
+            "type": "string",
+            "enum": [
+              "CONTAINS",
+              "FREE_FROM",
+              "MAY_CONTAIN"
+            ]
+          },
+          "allergenType": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LangString": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "lang": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "lang"
+        ],
+        "additionalProperties": false
+      },
+      "LangMap": {
+        "type": "object",
+        "patternProperties": {
+          "^[a-z]{2}(-[A-Z]{2})?$": {
+            "type": "string"
+          }
+        },
+        "minProperties": 1,
+        "additionalProperties": false
+      },
+      "Country": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "countrySubdivisionCode": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TargetMarketDetails": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "consumerFirstAvailabilityDateTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "targetMarketCountries": {
+            "$ref": "#/$defs/Country"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ContactPoint": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "availableLanguage": {
+            "type": "string"
+          },
+          "contactTitle": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/LangString"
+            }
+          },
+          "contactType": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/LangString"
+            }
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "faxNumber": {
+            "type": "string"
+          },
+          "responsibility": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/LangString"
+            }
+          },
+          "telephone": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AdditionalAttributes": {
+        "type": "object",
+        "properties": {
+          "@context": {
+            "type": "string"
+          },
+          "attributes": {
+            "type": "object",
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "attributes"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }

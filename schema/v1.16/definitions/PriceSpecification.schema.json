@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/PriceSpecification.schema.json",
+  "title": "PriceSpecification",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "format": "uri" },
+    "price": { "type": "number" },
+    "priceCurrency": { "type": "string" },
+    "minPrice": { "type": "number" },
+    "maxPrice": { "type": "number" },
+    "validFrom": { "type": "string", "format": "date-time" },
+    "validThrough": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/TextileMaterialDetails.schema.json",
+  "title": "TextileMaterialDetails",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "format": "uri" },
+    "textileMaterialDescription": {
+      "description": "Human-readable name or description of the textile material, expressed as language-tagged text values.",
+      "oneOf": [
+        { "$ref": "./LangMap.schema.json" },
+        { "type": "array", "items": { "$ref": "./LangString.schema.json" }, "minItems": 1, "uniqueItems": true }
+      ]
+    },
+    "textileMaterialPercentage": { "type": "number", "minimum": 0, "maximum": 100 }
+  },
+  "required": [ "textileMaterialDescription", "textileMaterialPercentage" ],
+  "additionalProperties": false
+}

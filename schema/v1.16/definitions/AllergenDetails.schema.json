@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/AllergenDetails.schema.json",
+  "title": "AllergenDetails",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "format": "uri" },
+    "allergenLevelOfContainmentCode": {
+      "type": "string",
+      "enum": [ "CONTAINS", "FREE_FROM", "MAY_CONTAIN" ]
+    },
+    "allergenType": { "type": "string" }
+  },
+  "additionalProperties": false
+}

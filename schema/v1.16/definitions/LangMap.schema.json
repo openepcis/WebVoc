@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/LangMap.schema.json",
+  "title": "LangMap",
+  "type": "object",
+  "patternProperties": {
+    "^[a-z]{2}(-[A-Z]{2})?$": {
+      "type": "string"
+    }
+  },
+  "minProperties": 1,
+  "additionalProperties": false
+}

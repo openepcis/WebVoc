@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/ContactPoint.schema.json",
+  "title": "ContactPoint",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "availableLanguage": {
+      "type": "string"
+    },
+    "contactTitle": {
+      "type": "array",
+      "items": {
+        "$ref": "./LangString.schema.json"
+      }
+    },
+    "contactType": {
+      "type": "array",
+      "items": {
+        "$ref": "./LangString.schema.json"
+      }
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "faxNumber": {
+      "type": "string"
+    },
+    "responsibility": {
+      "type": "array",
+      "items": {
+        "$ref": "./LangString.schema.json"
+      }
+    },
+    "telephone": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

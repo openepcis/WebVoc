@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/gs1Voc-schema-modular.json",
+  "$vocabulary": {
+    "https://json-schema.org/draft/2020-12/vocab/core": true,
+    "https://json-schema.org/draft/2020-12/vocab/applicator": true
+  },
+  "title": "GS1 Global Vocabulary Root Schema (expanded)",
+  "oneOf": [
+    { "$ref": "./definitions/Product.schema.json" }
+  ],
+  "additionalProperties": false
+}

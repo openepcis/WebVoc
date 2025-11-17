@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/Product.schema.json",
+  "$vocabulary": {
+    "https://json-schema.org/draft/2020-12/vocab/core": true,
+    "https://json-schema.org/draft/2020-12/vocab/applicator": true
+  },
+  "title": "Product",
+  "type": "object",
+  "properties": {
+    "@context": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "type": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "gtin": {
+      "type": "string",
+      "pattern": "^[0-9]{8,14}$",
+      "description": "Global Trade Item Number identifying the product."
+    },
+    "productName": {
+      "description": "Name of the product, supporting multilingual content.",
+      "oneOf": [
+        {
+          "$ref": "./LangMap.schema.json"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "./LangString.schema.json"
+          }
+        }
+      ]
+    },
+    "productDescription": {
+      "oneOf": [
+        {
+          "$ref": "./LangMap.schema.json"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "./LangString.schema.json"
+          }
+        }
+      ]
+    },
+    "brand": {
+      "$ref": "./Brand.schema.json"
+    },
+    "gpcCategoryCode": {
+      "type": "string"
+    },
+    "netContent": {
+      "$ref": "./QuantitativeValue.schema.json"
+    },
+    "countryOfOrigin": {
+      "$ref": "./Country.schema.json"
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "$ref": "./ReferencedFileDetails.schema.json"
+      }
+    },
+    "textileMaterial": {
+      "type": "array",
+      "items": {
+        "$ref": "./TextileMaterialDetails.schema.json"
+      }
+    },
+    "certification": {
+      "type": "array",
+      "items": {
+        "$ref": "./CertificationDetails.schema.json"
+      }
+    },
+    "sizeCodes": {
+      "type": "array",
+      "items": {
+        "$ref": "./SizeCodeDetails.schema.json"
+      }
+    },
+    "colourCode": {
+      "type": "array",
+      "items": {
+        "$ref": "./ColourCodeDetails.schema.json"
+      }
+    },
+    "targetMarket": {
+      "type": "array",
+      "items": {
+        "$ref": "./TargetMarketDetails.schema.json"
+      }
+    },
+    "styleDescription": {
+      "oneOf": [
+        {
+          "$ref": "./LangMap.schema.json"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "./LangString.schema.json"
+          }
+        }
+      ]
+    },
+    "manufacturersWarranty": {
+      "type": "object",
+      "properties": {
+        "durationOfWarranty": {
+          "$ref": "./QuantitativeValue.schema.json"
+        },
+        "warrantyScopeDescription": {
+          "oneOf": [
+            {
+              "$ref": "./LangMap.schema.json"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "./LangString.schema.json"
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "additionalAttributes": {
+      "$ref": "./AdditionalAttributes.schema.json"
+    },
+    "packaging": {
+      "$ref": "./PackagingDetails.schema.json"
+    },
+    "regulatoryInfo": {
+      "$ref": "./RegulatoryInfo.schema.json"
+    },
+    "certificationDetails": {
+      "$ref": "./CertificationDetails.schema.json"
+    },
+    "allergenDetails": {
+      "$ref": "./AllergenDetails.schema.json"
+    },
+    "price": {
+      "$ref": "./PriceSpecification.schema.json"
+    },
+    "isProductRecalled": {
+      "type": "boolean",
+      "description": "Indicates whether the product is under recall."
+    },
+    "productionDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the product was produced (ISO 8601 date)."
+    },
+    "productionDateTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date and time the product was produced (ISO 8601)."
+    }
+  },
+  "required": [
+    "type",
+    "gtin",
+    "productName",
+    "brand"
+  ],
+  "additionalProperties": false
+}

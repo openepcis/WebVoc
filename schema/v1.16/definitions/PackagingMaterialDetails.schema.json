@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/PackagingMaterialDetails.schema.json",
+  "title": "PackagingMaterialDetails",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "format": "uri" },
+    "packagingMaterialCompositionQuantity": { "$ref": "./QuantitativeValue.schema.json" },
+    "packagingMaterialThickness": { "$ref": "./QuantitativeValue.schema.json" },
+    "packagingMaterialType": { "type": "string" }
+  },
+  "additionalProperties": false
+}

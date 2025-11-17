@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gs1.org/voc/definitions/NutritionMeasurementType.schema.json",
+  "title": "NutritionMeasurementType",
+  "allOf": [
+    { "$ref": "./QuantitativeValue.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "dailyValueIntakePercent": { "type": "number" }
+      },
+      "additionalProperties": false
+    }
+  ]
+}
